@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year My Love ❤️</title>
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fff0f5;
+  color: #703b51;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #ffe1eb, #fff5f8, #ffd6e5);
+}
+
+.hero-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 55px 25px;
+  text-align: center;
+  background: rgba(255,255,255,.75);
+  border: 2px solid white;
+  border-radius: 30px;
+  box-shadow: 0 15px 50px #eaa9bd55;
+  animation: appear 1.5s ease;
+}
+
+.heart-icon {
+  font-size: 65px;
+  animation: heartbeat 1.3s infinite;
+}
+
+.small {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 20px 0;
+  color: #c16b91;
+}
+
+h1, h2, h3 {
+  font-family: 'Dancing Script', cursive;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 10vw, 75px);
+  color: #d65385;
+}
+
+.subtitle {
+  margin: 20px 0;
+}
+
+button {
+  border: none;
+  padding: 15px 28px;
+  border-radius: 50px;
+  background: #e76d9c;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 8px 20px #e76d9c55;
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.04);
+  background: #cf477d;
+}
+
+.bottom-text {
+  margin-top: 25px;
+  font-size: 12px;
+}
+
+.welcome {
+  min-height: 85vh;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg,#ffe2ec,#fff7fa);
+}
+
+.welcome h1 {
+  font-size: clamp(55px, 10vw, 85px);
+  color: #d65385;
+  line-height: 1.15;
+}
+
+.welcome p {
+  max-width: 550px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.big-heart {
+  font-size: 75px;
+  margin-top: 25px;
+  animation: heartbeat 1.2s infinite;
+}
+
+.letter {
+  max-width: 750px;
+  margin: 80px auto;
+  padding: 45px 30px;
+  background: white;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 40px #d88ca933;
+}
+
+.letter h2,
+.memories h2,
+.gallery h2 {
+  font-size: 45px;
+  color: #d65385;
+  margin-bottom: 20px;
+}
+
+.letter p {
+  line-height: 2;
+}
+
+.letter h3 {
+  margin-top: 30px;
+  font-size: 30px;
+  color: #d65385;
+}
+
+.memories, .gallery {
+  padding: 75px 7%;
+  text-align: center;
+}
+
+.section-subtitle {
+  margin-bottom: 40px;
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.month-card {
+  padding: 25px 15px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #d88ca922;
+  transition: .4s;
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+.month-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.month-card:hover {
+  transform: translateY(-8px);
+  background: #fff0f5;
+}
+
+.month-card h3 {
+  color: #d65385;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.month-card p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.month-icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.photo {
+  background: white;
+  padding: 12px 12px 35px;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px #9b557033;
+  transform: rotate(var(--rotation));
+  transition: .4s;
+}
+
+.photo:hover {
+  transform: rotate(0deg) scale(1.06);
+  z-index: 2;
+}
+
+.photo img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.photo p {
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  margin-top: 12px;
+}
+
+.final {
+  min-height: 80vh;
+  padding: 80px 25px;
+  background: linear-gradient(135deg,#ffdce9,#fff1f6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.final h1 {
+  font-size: clamp(45px, 9vw, 75px);
+  color: #d65385;
+}
+
+.final p {
+  max-width: 550px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+.final h2 {
+  font-size: 35px;
+  color: #d65385;
+}
+
+.signature {
+  font-weight: 600;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: floatUp linear forwards;
+  opacity: .7;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media(max-width:700px) {
+  .months {
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+  }
+
+  .photo img {
+    height: 160px;
+  }
+
+  .letter {
+    margin: 40px 15px;
+    padding: 35px 20px;
+  }
+}
+
+@media(max-width:400px) {
+  .months, .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="hearts"></div>
+
+  <section class="hero" id="home">
+    <div class="hero-card">
+      <div class="heart-icon">💗</div>
+      <p class="small">A little surprise for someone special</p>
+      <h1>Hey, My Love!</h1>
+      <p class="subtitle">
+        I made something special just for you...
+      </p>
+      <button id="openBtn">Open Your Surprise 💌</button>
+      <p class="bottom-text">Made with endless love ❤️</p>
+    </div>
+  </section>
+
+  <main id="surprise" class="hidden">
+
+    <section class="welcome">
+      <p class="small">To my favourite person</p>
+      <h1>Happy New Year<br>piiissshhttttaaaaccchhhhuuuuuu! ❤️</h1>
+      <br>
+      <h1>Happy New Year<br>my princess! ❤️</h1>
+      <p>
+        Another year, another 12 months,
+        and a million more reasons to love you.
+      </p>
+      <div class="big-heart">💕</div>
+    </section>
+
+    <section class="letter">
+      <h2>A Letter For You 💌</h2>
+      <p>
+        My love, you are one of the most beautiful parts
+        of my life. Every smile of yours makes my day
+        better. I don't know what this new year has
+        planned for us, but I know one thing...
+        I want to make more memories with you.
+        Thank you for being my happiness.
+        I love you so much! ❤️
+      </p>
+      <h3>Forever yours, My Love 💗</h3>
+    </section>
+
+    <section class="memories">
+      <h2>Our 12 Months of Love 🌷</h2>
+      <p class="section-subtitle">
+        Every month, a new reason to smile with you.
+      </p>
+      <div class="months" id="months"></div>
+    </section>
+
+    <section class="gallery">
+      <h2>My Favourite Memories 📸</h2>
+      <p class="section-subtitle">
+        18 little pieces of happiness.
+      </p>
+      <div class="photo-grid" id="photoGrid"></div>
+    </section>
+
+    <section class="final">
+      <div class="big-heart">❤️</div>
+      <h1>One More Year With You!</h1>
+      <p>
+       
+        my favourite part will always be YOU.
+      </p>
+      <h2>I Love You, Always! 💗</h2>
+      <p class="signature">Happy New Year 2027 ✨</p>
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        Back to the beginning ↑
+      </button>
+    </section>
+
+  </main>
+
+<script>
+
+const openBtn = document.getElementById("openBtn");
+const surprise = document.getElementById("surprise");
+const hero = document.getElementById("home");
+
+openBtn.addEventListener("click", () => {
+  hero.style.display = "none";
+  surprise.classList.remove("hidden");
+  window.scrollTo(0, 0);
+});
+
+// 12 months with romantic messages
+const monthData = [
+  ["January", "❄️", "A fresh beginning, and I want it with you."],
+  ["February", "💗", "The month of love, but I love you every day."],
+  ["March", "🌷", "May your smile bloom like spring flowers."],
+  ["April", "🦋", "You make every ordinary day magical."],
+  ["May", "🌸", "My favourite sunshine is your smile."],
+  ["June", "🌧️", "Even rainy days feel beautiful with you."],
+  ["July", "☔", "I want to be your shelter in every storm."],
+  ["August", "🌻", "You make my world brighter."],
+  ["September", "✨", "Every little moment with you is precious."],
+  ["October", "🎀", "Another month to create beautiful memories."],
+  ["November", "🍂", "I will choose you in every season."],
+  ["December", "🎄", "Ending this year with you in my heart."]
+];
+
+const months = document.getElementById("months");
+
+monthData.forEach((month, index) => {
+  const card = document.createElement("div");
+  card.className = "month-card";
+
+  card.innerHTML = `
+    <div class="month-icon">${month[1]}</div>
+    <h3>${month[0]}</h3>
+    <p>${month[2]}</p>
+  `;
+
+  months.appendChild(card);
+
+  setTimeout(() => {
+    card.classList.add("show");
+  }, index * 180);
+});
+
+// Add your 15 photos inside the images folder
+const photos = [
+  "img/photo1.jpeg",
+  "img/photo2.jpeg",
+  "img/photo3.jpeg",
+  "img/photo4.jpeg",
+  "img/photo5.jpeg",
+  "img/photo6.jpeg",
+  "img/photo7.jpeg",
+  "img/photo8.jpeg",
+  "img/photo20.jpeg",
+  "img/photo27.jpeg",
+  "img/photo11.jpeg",
+  "img/photo28.jpeg",
+  "img/photo21.jpeg",
+  "img/photo25.jpeg",
+  "img/photo26.jpeg",
+"img/photo29.jpeg",
+"img/photo24.jpeg",
+"img/photo10.jpeg"
+];
+
+const photoGrid = document.getElementById("photoGrid");
+
+photos.forEach((src, index) => {
+  const card = document.createElement("div");
+  card.className = "photo";
+  card.style.setProperty(
+    "--rotation",
+    `${index % 2 === 0 ? -3 : 3}deg`
+  );
+
+  card.innerHTML = `
+    <img src="${src}" alt="Our memory ${index + 1}"
+      onerror="this.style.background='#ffe1eb';this.alt='Add your photo here';">
+    <p>Memory ${index + 1} ❤️</p>
+  `;
+
+  photoGrid.appendChild(card);
+});
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("span");
+  heart.className = "heart";
+  heart.innerHTML = ["💗","💕","❤️","💖","🌸"][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = 15 + Math.random() * 20 + "px";
+  heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+
+  document.querySelector(".hearts").appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+
+</script></body>
+</html>
